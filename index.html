@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internship Portal | AddrEX Skills</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <div class="brand-logo">A/S</div>
+        <div>
+          <h1 class="brand-title">ADDREX <span>SKILLS</span></h1>
+          <p class="brand-subtitle">Internship &amp; Training Portal</p>
+        </div>
+      </div>
+      <nav class="header-nav">
+        <button class="nav-btn active" onclick="showView('homeView')">Home</button>
+        <button class="nav-btn" onclick="openLookupModal('process')">Internship Process</button>
+        <button class="nav-btn" onclick="openLookupModal('login')">Student Login</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VIEW 1: MAIN PORTAL -->
+  <main id="homeView" class="view-section active">
+    <section class="hero-section">
+      <div class="container">
+        <div class="hero-badge">OFFICIAL STUDENT INTERNSHIP &amp; LIVE TRAINING PORTAL</div>
+        <h2>Welcome to <span>AddreX Skills</span> Internship Portal</h2>
+        <p class="hero-lead">Verify your Reference or University Roll Number, check live class schedules, join online sessions, and download verified documents.</p>
+
+        <div class="portal-action-grid">
+          <div class="action-card primary-card">
+            <div>
+              <div class="card-tag">STEP 1 TO 5 WORKFLOW</div>
+              <h3>New Applicants &amp; Verification</h3>
+              <p>Start your internship registration, verify your University Roll or Reference Number, or complete onboarding.</p>
+            </div>
+            <button class="btn btn-primary btn-lg" onclick="openLookupModal('process')">
+              GO FOR INTERNSHIP PROCESS &rarr;
+            </button>
+          </div>
+
+          <div class="action-card secondary-card">
+            <div>
+              <div class="card-tag">DASHBOARD &amp; LIVE CLASSES</div>
+              <h3>Existing Students</h3>
+              <p>Open your student dashboard to check status, view class schedules, join live classes, and download study material.</p>
+            </div>
+            <button class="btn btn-dark btn-lg" onclick="openLookupModal('login')">
+              STUDENT LOGIN &rarr;
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process-strip">
+      <div class="container">
+        <h3 class="section-heading">Internship Application &amp; <span>Class Joining Process</span></h3>
+        <div class="steps-grid">
+          <div class="step-box">
+            <span class="step-num">Step 1</span>
+            <h4>Click "Internship Process"</h4>
+            <p>Open the verification &amp; onboarding modal.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">Step 2</span>
+            <h4>Check Reference / Roll No.</h4>
+            <p>Enter your University Roll No. or Reference No.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">Step 3</span>
+            <h4>Enter Required Details</h4>
+            <p>Verify college, roll number, and selected domain.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">Step 4</span>
+            <h4>Complete Registration</h4>
+            <p>Confirm slot allocation &amp; generate receipt.</p>
+          </div>
+          <div class="step-box">
+            <span class="step-num">Step 5</span>
+            <h4>View Class &amp; Join Live</h4>
+            <p>Open Dashboard &rarr; View Class &rarr; Join Class.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="courses-section">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <h3 class="section-heading">Internship <span>Course Details</span></h3>
+            <p class="section-sub">Select a domain to enroll or view batch sessions</p>
+          </div>
+          <input type="text" id="courseSearch" class="search-input" placeholder="Search domain (Web, AI, Python)..." onkeyup="filterCourses()" />
+        </div>
+        <div id="courseGrid" class="course-grid"></div>
+      </div>
+    </section>
+
+    <section class="details-section">
+      <div class="container details-grid">
+        <div class="info-panel">
+          <h3>Internship Details &amp; Eligibility</h3>
+          <ul class="info-list">
+            <li><strong>Eligibility:</strong> Undergraduates/Graduates who have completed or appeared in term-end exams of 2nd Year / 5th Semester, or pursuing technical/vocational programs.</li>
+            <li><strong>Duration &amp; Output:</strong> Internships run for <strong>2 to 3 months</strong> (45 Days / 60 Days / 90 Days) with a final project report submission.</li>
+            <li><strong>Mentorship:</strong> Assigned mentors guide live sessions, practical labs, and project reviews.</li>
+            <li><strong>Logistics Note:</strong> A laptop/PC or smartphone with a stable internet connection is recommended for live classes.</li>
+          </ul>
+
+          <h4 class="sub-block-title">Types of Internships</h4>
+          <div class="type-badges">
+            <div class="type-item">
+              <strong>Stipend / Merit-Based</strong>
+              <span>Performance-linked incentives</span>
+            </div>
+            <div class="type-item">
+              <strong>Part-Time Flexible</strong>
+              <span>~15–20 hrs/week schedule</span>
+            </div>
+            <div class="type-item">
+              <strong>Virtual / Remote</strong>
+              <span>Live online classes &amp; labs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="support-panel">
+          <h3>Internship Support Helpline</h3>
+          <p class="muted-copy">For help with Reference Numbers, Roll Number mapping, or class links:</p>
+          <div class="helpline-numbers">
+            <a href="tel:+919123456780">+91 91234 56780</a>
+            <a href="tel:+919876543210">+91 98765 43210</a>
+            <a href="mailto:internship@addrexsolution.in">internship@addrexsolution.in</a>
+          </div>
+
+          <div class="whatsapp-box">
+            <div class="qr-placeholder">
+              <span>QR CODE</span>
+              <small>AddreX Official</small>
+            </div>
+            <div>
+              <h4>Join Our WhatsApp Channel</h4>
+              <p class="muted-copy small-copy">Get live class timing alerts, announcements, and updates.</p>
+              <button class="btn btn-whatsapp btn-sm" onclick="openWhatsAppChannel()">
+                Official WhatsApp Channel
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="important-notice">
+          <strong>Important Note:</strong> AddreX Solution strictly does not offer refunds once the application reference is generated or registration is completed.
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2026 ADDREX SOLUTION. All Rights Reserved.</p>
+          <div class="footer-links">
+            <a href="#terms" onclick="openPolicyModal('Terms & Conditions')">Terms &amp; Conditions</a>
+            <a href="#privacy" onclick="openPolicyModal('Privacy Policy')">Privacy Policy</a>
+            <a href="#refund" onclick="openPolicyModal('Cancellation & Refund Policy')">Cancellation &amp; Refund Policy</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- VIEW 2: NEW APPLICATION / REGISTRATION -->
+  <main id="registerView" class="view-section">
+    <div class="container narrow-container">
+      <button class="back-link" onclick="showView('homeView')">&larr; Back to Internship Portal</button>
+
+      <div class="form-card">
+        <div class="form-header">
+          <span class="card-tag">STEP 3 &amp; 4: APPLICATION &amp; RECEIPT</span>
+          <h2>Internship Registration Form</h2>
+          <p>Enter your details to generate your Reference Number and activate your dashboard.</p>
+        </div>
+
+        <form id="registrationForm" onsubmit="handleRegistrationSubmit(event)">
+          <div class="form-grid">
+            <div class="form-group">
+              <label>Full Name *</label>
+              <input type="text" id="regName" required placeholder="e.g., Alok Kumar" />
+            </div>
+            <div class="form-group">
+              <label>University Roll Number *</label>
+              <input type="text" id="regRoll" required placeholder="e.g., 22019482" />
+            </div>
+            <div class="form-group">
+              <label>Email Address *</label>
+              <input type="email" id="regEmail" required placeholder="student@example.com" />
+            </div>
+            <div class="form-group">
+              <label>WhatsApp Number *</label>
+              <input type="tel" id="regPhone" required placeholder="10-digit mobile number" />
+            </div>
+            <div class="form-group full-width">
+              <label>College / University Name *</label>
+              <input type="text" id="regCollege" required placeholder="e.g., L.N. Mithila University" />
+            </div>
+            <div class="form-group">
+              <label>Select Internship Domain *</label>
+              <select id="regCourse" required></select>
+            </div>
+            <div class="form-group">
+              <label>Internship Duration *</label>
+              <select id="regDuration" required>
+                <option value="2 Months (60 Days)">2 Months (60 Days)</option>
+                <option value="3 Months (90 Days)">3 Months (90 Days)</option>
+                <option value="45 Days Fast-Track">45 Days Fast-Track</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="fee-summary-box">
+            <div>
+              <strong>Portal Registration &amp; Lab Access Fee</strong>
+              <p>Includes Live Classes, Study Material &amp; Receipt</p>
+            </div>
+            <div class="fee-amount">₹499.00</div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            Complete Registration &amp; Generate Receipt &rarr;
+          </button>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 3: STUDENT DASHBOARD -->
+  <main id="dashboardView" class="view-section">
+    <div class="container">
+      <div class="dash-topbar">
+        <div>
+          <span class="status-pill verified">&#10003; ENROLLMENT ACTIVE</span>
+          <h2 id="dashStudentName">Welcome, Student</h2>
+          <p id="dashMetaInfo" class="dash-meta">Ref No: ADDREX2026 | Roll No: 22019482</p>
+        </div>
+        <div class="dash-actions">
+          <button class="btn btn-outline" onclick="printReceipt()">Print Final Receipt</button>
+          <button class="btn btn-dark" onclick="logoutStudent()">Logout</button>
+        </div>
+      </div>
+
+      <div class="dash-tabs">
+        <button class="dash-tab active" onclick="switchDashTab('overviewTab', this)">Application Status</button>
+        <button class="dash-tab" onclick="switchDashTab('classesTab', this)">View Class (Live Schedule)</button>
+        <button class="dash-tab" onclick="switchDashTab('materialTab', this)">Study Material &amp; Downloads</button>
+      </div>
+
+      <!-- Tab 1: Overview & Receipt -->
+      <div id="overviewTab" class="dash-tab-content active">
+        <div class="summary-cards">
+          <div class="stat-card">
+            <small>Reference Number</small>
+            <strong id="statRef" class="text-orange">ADDREX2026</strong>
+          </div>
+          <div class="stat-card">
+            <small>University Roll No.</small>
+            <strong id="statRoll">22019482</strong>
+          </div>
+          <div class="stat-card">
+            <small>Selected Domain</small>
+            <strong id="statCourse">Web Development</strong>
+          </div>
+          <div class="stat-card">
+            <small>Fee &amp; Batch Status</small>
+            <strong class="text-success">Confirmed (Batch A-2026)</strong>
+          </div>
+        </div>
+
+        <div class="quick-banner">
+          <div>
+            <h3>Ready for your scheduled session?</h3>
+            <p>Click <strong>View Class</strong> to check exact Date &amp; Time and join your online class.</p>
+          </div>
+          <button class="btn btn-primary" onclick="openClassesTabFromBanner()">
+            View Class &rarr;
+          </button>
+        </div>
+
+        <div id="receiptBox" class="receipt-card">
+          <div class="receipt-head">
+            <div>
+              <h3>ADDREX SOLUTION</h3>
+              <small>Official Internship Acknowledgement &amp; Fee Receipt</small>
+            </div>
+            <div class="receipt-badge">PAID &amp; VERIFIED</div>
+          </div>
+          <table class="receipt-table">
+            <tr>
+              <th>Reference Number:</th>
+              <td id="recRef">ADDREX2026</td>
+              <th>Date:</th>
+              <td id="recDate">14 Dec 2026</td>
+            </tr>
+            <tr>
+              <th>Student Name:</th>
+              <td id="recName">Alok Kumar</td>
+              <th>University Roll No:</th>
+              <td id="recRoll">22019482</td>
+            </tr>
+            <tr>
+              <th>College / Institute:</th>
+              <td id="recCollege" colspan="3">Lalit Narayan Mithila University</td>
+            </tr>
+            <tr>
+              <th>Internship Domain:</th>
+              <td id="recCourse">Web Development</td>
+              <th>Duration:</th>
+              <td id="recDuration">2 Months (60 Days)</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: View Class -->
+      <div id="classesTab" class="dash-tab-content">
+        <div class="panel-box">
+          <div class="panel-header">
+            <div>
+              <h3>Online Internship Class Schedule</h3>
+              <p>Check the session Date &amp; Time below and click <strong>Join Class</strong>.</p>
+            </div>
+            <span class="live-indicator"><span class="dot"></span> Portal Synced</span>
+          </div>
+
+          <div class="table-responsive">
+            <table class="class-table">
+              <thead>
+                <tr>
+                  <th>Session</th>
+                  <th>Topic / Module</th>
+                  <th>Date &amp; Time</th>
+                  <th>Mentor</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="classScheduleBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Study Material -->
+      <div id="materialTab" class="dash-tab-content">
+        <div class="panel-box">
+          <h3>Study Material, Syllabus &amp; Downloads</h3>
+          <p class="muted-copy">Download your offer letter, syllabus guide, and project report template.</p>
+          <div class="downloads-grid">
+            <div class="download-item">
+              <div>
+                <strong>1. Internship Offer Letter</strong>
+                <small>Official Document • Verified</small>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="downloadMockFile('Offer_Letter_AddreX.txt')">Download</button>
+            </div>
+            <div class="download-item">
+              <div>
+                <strong>2. Complete Course Syllabus &amp; Lab Guide</strong>
+                <small>Module-wise practical curriculum</small>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="downloadMockFile('Syllabus_Handbook.txt')">Download</button>
+            </div>
+            <div class="download-item">
+              <div>
+                <strong>3. Final Project Report Format</strong>
+                <small>Mandatory submission template</small>
+              </div>
+              <button class="btn btn-outline btn-sm" onclick="downloadMockFile('Project_Report_Template.txt')">Download</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- MODAL: REFERENCE / ROLL NUMBER LOOKUP -->
+  <div id="lookupModal" class="modal-overlay">
+    <div class="modal-card">
+      <button class="modal-close" onclick="closeLookupModal()">&times;</button>
+      <span class="card-tag" id="modalModeTag">INTERNSHIP PROCESS VERIFICATION</span>
+      <h3 id="modalTitle">Enter Reference or University Roll Number</h3>
+      <p id="modalDesc">Enter your allotted Reference Number or University Roll Number to continue.</p>
+
+      <form onsubmit="handleLookupSubmit(event)">
+        <div class="form-group">
+          <label for="lookupInput">Reference Number / University Roll Number *</label>
+          <input type="text" id="lookupInput" required placeholder="e.g., ADDREX2026 or 22019482" />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">Submit &rarr;</button>
+      </form>
+
+      <div class="modal-divider"><span>OR</span></div>
+
+      <div class="new-applicant-box">
+        <p>Don't have a Reference Number yet?</p>
+        <button class="btn btn-outline btn-block" onclick="startNewRegistration()">
+          New Applicant? Register Here
+        </button>
+      </div>
+
+      <p class="demo-hint">Demo IDs: <strong>ADDREX2026</strong> or <strong>22019482</strong></p>
+    </div>
+  </div>
+
+  <!-- MODAL: LIVE CLASSROOM -->
+  <div id="classroomModal" class="modal-overlay">
+    <div class="modal-card classroom-card">
+      <button class="modal-close" onclick="closeClassroomModal()">&times;</button>
+      <span class="live-indicator"><span class="dot"></span> LIVE ONLINE CLASSROOM</span>
+      <h3 id="classroomTopic" class="classroom-title">Session Title</h3>
+      <p id="classroomMeta">Mentor: Er. Alok Kumar • AddreX Solution Live</p>
+      <div class="video-stage">
+        <div class="stage-content">
+          <h4>Connected to AddreX Live Class Server</h4>
+          <p>Attendance logged for <strong id="classroomStudentBadge" class="text-orange">Student</strong>.</p>
+          <small class="muted-copy">Session ID: AX-LIVE-8841 • Audio &amp; Screen Share Ready</small>
+        </div>
+      </div>
+      <div class="classroom-controls">
+        <button class="btn btn-dark" onclick="closeClassroomModal()">Leave Class</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
